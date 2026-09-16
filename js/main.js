@@ -79,6 +79,20 @@ function init() {
     toggle.textContent = theme === 'light' ? '☾' : '☀';
     toggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
     localStorage.setItem('theme', theme);
+
+    // Replay the fade-up reveal across the whole project,
+    // not just the cards currently in the viewport.
+    $$('.fade-up.visible').forEach((el) => {
+      el.classList.remove('visible');
+      void el.offsetWidth;
+      requestAnimationFrame(() => el.classList.add('visible'));
+    });
+
+    // Quick pop on the toggle button
+    toggle.classList.remove('toggling');
+    void toggle.offsetWidth;
+    toggle.classList.add('toggling');
+
     setTimeout(() => html.classList.remove('theme-transitioning'), 300);
   }
 

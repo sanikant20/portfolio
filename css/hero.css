@@ -45,7 +45,7 @@
   border: 1px solid rgba(0, 229, 160, 0.2);
   color: var(--accent);
   font-family: 'DM Mono', monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   padding: 6px 14px;
   border-radius: 100px;
   margin-bottom: 2rem;
@@ -59,7 +59,7 @@
 
 h1.hero-name {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-size: var(--fs-hero);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.04em;
@@ -75,7 +75,7 @@ h1.hero-name .line2 {
 
 .hero-role {
   font-family: 'DM Mono', monospace;
-  font-size: 1rem;
+  font-size: var(--fs-md);
   color: var(--muted);
   margin-bottom: 2rem;
   letter-spacing: 0.02em;
@@ -97,7 +97,7 @@ h1.hero-name .line2 {
 }
 
 .hero-desc {
-  font-size: 1.125rem;
+  font-size: var(--fs-md);
   color: var(--muted);
   max-width: 540px;
   line-height: 1.8;
@@ -132,13 +132,13 @@ h1.hero-name .line2 {
   }
 
   .hero-role {
-    font-size: 0.85rem;
+    font-size: var(--fs-sm);
     overflow-wrap: break-word;
     word-break: break-word;
   }
 
   .hero-desc {
-    font-size: 1rem;
+    font-size: var(--fs-md);
     max-width: 100%;
   }
 }
@@ -155,7 +155,7 @@ h1.hero-name .line2 {
   }
 
   .hero-tag {
-    font-size: 0.6rem;
+    font-size: var(--fs-2xs);
     padding: 4px 10px;
     margin-bottom: 1.25rem;
   }
@@ -168,14 +168,14 @@ h1.hero-name .line2 {
   }
 
   .hero-role {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
     margin-bottom: 1.25rem;
     overflow-wrap: break-word;
     word-break: break-word;
   }
 
   .hero-desc {
-    font-size: 0.875rem;
+    font-size: var(--fs-sm);
     max-width: 100%;
     margin-bottom: 2rem;
   }
@@ -191,7 +191,7 @@ h1.hero-name .line2 {
     width: 100%;
     text-align: center;
     padding: 12px 20px;
-    font-size: 0.8rem;
+    font-size: var(--fs-xs);
     box-sizing: border-box;
   }
 }

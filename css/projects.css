@@ -33,21 +33,23 @@
 
 .project-num {
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: var(--fs-2xs);
   color: var(--muted);
   letter-spacing: 0.1em;
 }
 
 .project-title {
   font-family: 'Syne', sans-serif;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .project-desc {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--muted);
   line-height: 1.7;
   flex: 1;
@@ -64,7 +66,7 @@
   border: 1px solid rgba(0, 229, 160, 0.15);
   color: var(--accent);
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   padding: 3px 10px;
   border-radius: 100px;
 }
@@ -79,7 +81,7 @@
   color: var(--muted);
   text-decoration: none;
   font-family: 'Syne', sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -98,7 +100,7 @@
 }
 
 .project-featured .project-title {
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
 }
 
 .badge-featured {
@@ -109,17 +111,12 @@
   border: 1px solid rgba(0, 229, 160, 0.2);
   color: var(--accent);
   font-family: 'DM Mono', monospace;
-  font-size: 0.65rem;
+  font-size: var(--fs-2xs);
   padding: 3px 10px;
   border-radius: 100px;
   letter-spacing: 0.08em;
   margin-bottom: 0.5rem;
   width: fit-content;
-}
-
-.project-title {
-  overflow-wrap: break-word;
-  word-break: break-word;
 }
 
 @media (max-width: 480px) {
@@ -132,11 +129,11 @@
   }
 
   .project-title {
-    font-size: 1rem;
+    font-size: var(--fs-md);
   }
 
   .project-featured .project-title {
-    font-size: 1.1rem;
+    font-size: var(--fs-lg);
   }
 
   .project-links {

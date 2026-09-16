@@ -29,7 +29,7 @@
 
 .exp-period {
   font-family: 'DM Mono', monospace;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--muted);
   padding-top: 4px;
   letter-spacing: 0.04em;
@@ -37,7 +37,7 @@
 
 .exp-company {
   font-family: 'Syne', sans-serif;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.02em;
@@ -47,7 +47,7 @@
 }
 
 .exp-role {
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   color: var(--accent);
   font-family: 'DM Mono', monospace;
   margin-bottom: 1rem;
@@ -60,7 +60,7 @@
 
 .exp-bullets li {
   color: var(--muted);
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   padding-left: 1.25rem;
   position: relative;
   margin-bottom: 0.4rem;
@@ -72,7 +72,7 @@
   position: absolute;
   left: 0;
   color: var(--accent);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   top: 2px;
 }
 
@@ -89,6 +89,6 @@
   }
 
   .exp-company {
-    font-size: 1rem;
+    font-size: var(--fs-md);
   }
 }

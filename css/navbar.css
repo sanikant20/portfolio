@@ -50,7 +50,7 @@ nav {
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: var(--fs-sm);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   transition: color 0.2s;
@@ -74,7 +74,7 @@ nav {
   background: transparent;
   border: 1px solid var(--border2);
   color: var(--text);
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   width: 38px;
   height: 38px;
   border-radius: 8px;
@@ -140,7 +140,7 @@ nav {
   }
 
   .nav-links a {
-    font-size: 0.75rem;
+    font-size: var(--fs-xs);
   }
 }
 
@@ -201,7 +201,7 @@ nav {
   .nav-links.open li:nth-child(5) { transition-delay: 0.25s; }
 
   .nav-links a {
-    font-size: 1.5rem;
+    font-size: var(--fs-xl);
     letter-spacing: 0.08em;
     padding: 1rem 2rem;
     display: block;
@@ -219,7 +219,7 @@ nav {
     color: var(--accent);
     opacity: 0;
     transition: all 0.3s ease;
-    font-size: 1rem;
+    font-size: var(--fs-md);
   }
 
   .nav-links a:hover::after,
