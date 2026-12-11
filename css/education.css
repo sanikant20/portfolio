@@ -1,7 +1,4 @@
-/* ===========================
-   EDUCATION SECTION
-   =========================== */
-
-#education {
-  background: var(--bg);
+/* Education uses shared styles from experience.css */
+.education .section-title {
+  margin-bottom: 2.5rem;
 }

@@ -1,9 +1,9 @@
 const sections = [
   'navbar',
   'hero',
+  'projects',
   'about',
   'skills',
-  'projects',
   'experience',
   'education',
   'contact',
@@ -12,7 +12,6 @@ const sections = [
 
 async function loadSections() {
   const app = document.getElementById('app');
-
   try {
     const html = await Promise.all(
       sections.map(async (name) => {
@@ -21,273 +20,140 @@ async function loadSections() {
         return res.text();
       })
     );
-
     app.innerHTML = html.join('');
-    app.classList.add('loaded');
+    app.setAttribute('aria-busy', 'false');
   } catch (err) {
-    app.innerHTML = `<div class="load-error"><p>⚠️ Failed to load content. Please try refreshing.</p><p>${err.message}</p></div>`;
+    app.innerHTML = '<div class="wrap" style="padding:6rem 0"><p>Could not load the page content. Please refresh.</p></div>';
+    app.setAttribute('aria-busy', 'false');
     return;
   }
-
   init();
 }
 
 function init() {
-  const $ = (sel, ctx = document) => ctx.querySelector(sel);
-  const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+  const $ = (s, ctx = document) => ctx.querySelector(s);
+  const $$ = (s, ctx = document) => [...ctx.querySelectorAll(s)];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ===========================
-  // SCROLL ANIMATION — Fade Up
-  // ===========================
+  // Header scroll border
+  const header = $('.site-header');
+  const onScroll = () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 10);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  const observer = new IntersectionObserver(
-    (entries) => {
+  // Mobile menu
+  const toggle = $('.nav-toggle');
+  const menu = $('.nav-menu');
+  const closeMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.classList.remove('is-open');
+    menu.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    document.body.style.overflow = '';
+  };
+  const openMenu = () => {
+    if (!toggle || !menu) return;
+    toggle.classList.add('is-open');
+    menu.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close menu');
+    document.body.style.overflow = 'hidden';
+  };
+
+  if (toggle && menu) {
+    toggle.addEventListener('click', () => {
+      menu.classList.contains('is-open') ? closeMenu() : openMenu();
+    });
+
+    $$('.nav-menu a').forEach((a) => a.addEventListener('click', closeMenu));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('is-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (menu.classList.contains('is-open') && !menu.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) closeMenu();
+    });
+  }
+
+  // Reveal on scroll
+  const revealItems = $$('.reveal');
+  if (reduceMotion) {
+    revealItems.forEach((el) => el.classList.add('is-visible'));
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('visible');
-          }, 80);
-          observer.unobserve(entry.target);
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
         }
       });
-    },
-    { threshold: 0.12 }
-  );
-
-  $$('.fade-up').forEach((el) => observer.observe(el));
-
-  // ===========================
-  // STAGGER ANIMATION — Grids
-  // ===========================
-
-  $$('.skills-grid, .projects-grid, .about-stats, .exp-list').forEach((grid) => {
-    Array.from(grid.querySelectorAll('.fade-up')).forEach((el, i) => {
-      el.style.transitionDelay = `${i * 80}ms`;
-    });
-  });
-
-  // ===========================
-  // THEME TOGGLE
-  // ===========================
-
-  const html = document.documentElement;
-  const toggle = $('.theme-toggle');
-
-  function setTheme(theme) {
-    html.classList.add('theme-transitioning');
-    html.setAttribute('data-theme', theme);
-    toggle.textContent = theme === 'light' ? '☾' : '☀';
-    toggle.setAttribute('aria-label', `Switch to ${theme === 'light' ? 'dark' : 'light'} mode`);
-    localStorage.setItem('theme', theme);
-
-    // Replay the fade-up reveal across the whole project,
-    // not just the cards currently in the viewport.
-    $$('.fade-up.visible').forEach((el) => {
-      el.classList.remove('visible');
-      void el.offsetWidth;
-      requestAnimationFrame(() => el.classList.add('visible'));
-    });
-
-    // Quick pop on the toggle button
-    toggle.classList.remove('toggling');
-    void toggle.offsetWidth;
-    toggle.classList.add('toggling');
-
-    setTimeout(() => html.classList.remove('theme-transitioning'), 300);
-  }
-
-  const saved = localStorage.getItem('theme');
-  if (saved) {
-    setTheme(saved);
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealItems.forEach((el) => io.observe(el));
   } else {
-    setTheme('dark');
+    revealItems.forEach((el) => el.classList.add('is-visible'));
   }
 
-  toggle.addEventListener('click', () => {
-    const next = html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    setTheme(next);
-  });
-
-  // ===========================
-  // HAMBURGER MENU
-  // ===========================
-
-  const hamburger = $('.hamburger');
-  const navLinks = $('.nav-links');
-
-  function closeMenu() {
-    navLinks.classList.remove('open');
-    hamburger.classList.remove('active');
-    hamburger.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-  }
-
-  if (hamburger && navLinks) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      hamburger.classList.toggle('active');
-      hamburger.setAttribute('aria-expanded', isOpen);
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-    });
-
-    // Close menu on link click
-    $$('a', navLinks).forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
-
-    // Close on Escape key
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
-        closeMenu();
-        hamburger.focus();
-      }
-    });
-
-    // Close on click outside (click on overlay background)
-    navLinks.addEventListener('click', (e) => {
-      if (e.target === navLinks) {
-        closeMenu();
-      }
-    });
-  }
-
-  // ===========================
-  // ACTIVE NAV LINK
-  // ===========================
-
-  const navAnchors = $$('.nav-links a');
-
-  function updateActiveLink() {
-    let current = '';
-    $$('section[id]').forEach((section) => {
-      const top = section.offsetTop - 120;
-      if (window.scrollY >= top) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navAnchors.forEach((a) => {
-      const href = a.getAttribute('href').replace('#', '');
-      a.style.fontWeight = href === current ? '700' : '';
-      if (href === current) {
-        a.style.color = 'var(--accent)';
-      } else {
-        a.style.color = '';
-      }
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
-  updateActiveLink();
-
-  // ===========================
-  // CONTACT FORM
-  // ===========================
-
-  const form = $('.contact-form');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = $('.form-submit', form);
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
-
-      fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-        .then((res) => {
-          if (res.ok) {
-            form.innerHTML = '<p class="form-success">Message sent! I\'ll get back to you soon. 🙌</p>';
-          } else {
-            throw new Error('Server error');
-          }
-        })
-        .catch(() => {
-          btn.textContent = 'Try again ↗';
-          btn.disabled = false;
-        });
-    });
-  }
-
-  // ===========================
-  // SMOOTH SCROLL OFFSET
-  // ===========================
-
+  // Smooth anchor scroll with header offset
   $$('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
-      if (anchor.getAttribute('href') === '#') return;
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) {
-        e.preventDefault();
-        const offset = 80;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      const id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = 90;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(top, 0), behavior: reduceMotion ? 'auto' : 'smooth' });
+      history.pushState(null, '', id);
     });
   });
 
-  // ===========================
-  // BACK TO TOP
-  // ===========================
+  // Contact form
+  const form = $('#contact-form');
+  const note = $('#form-note');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      const original = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      if (note) { note.textContent = ''; note.className = 'form-note'; }
 
-  const backToTop = $('.back-to-top');
-
-  if (backToTop) {
-    window.addEventListener('scroll', () => {
-      backToTop.classList.toggle('visible', window.scrollY > 600);
-    }, { passive: true });
-
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (res.ok) {
+          form.reset();
+          if (note) { note.textContent = 'Message sent. I\'ll get back to you soon.'; note.classList.add('success'); }
+          btn.innerHTML = original;
+          btn.disabled = false;
+        } else {
+          throw new Error('Request failed');
+        }
+      } catch (_) {
+        if (note) { note.textContent = 'Something went wrong. You can email me directly instead.'; note.classList.add('error'); }
+        btn.innerHTML = original;
+        btn.disabled = false;
+      }
     });
   }
-
-  // ===========================
-  // TYPEWRITER EFFECT
-  // ===========================
-
-  $$('.typewriter').forEach((el) => {
-    const words = JSON.parse(el.getAttribute('data-words') || '[]');
-    if (!words.length) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      el.textContent = words[0];
-      return;
-    }
-
-    let wordIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-
-    function type() {
-      const current = words[wordIndex];
-      el.textContent = current.substring(0, charIndex);
-
-      if (!isDeleting) {
-        if (charIndex === current.length) {
-          isDeleting = true;
-          setTimeout(type, 2000);
-          return;
-        }
-        charIndex++;
-      } else {
-        if (charIndex === 0) {
-          isDeleting = false;
-          wordIndex = (wordIndex + 1) % words.length;
-          setTimeout(type, 500);
-          return;
-        }
-        charIndex--;
-      }
-
-      setTimeout(type, isDeleting ? 40 : 80);
-    }
-
-    type();
-  });
-
 }
 
 if (document.readyState === 'loading') {

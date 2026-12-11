@@ -1,94 +1,86 @@
 /* ===========================
-   EXPERIENCE SECTION
+   EXPERIENCE & EDUCATION
    =========================== */
 
-#experience {
-  background: var(--bg);
-}
-
-.exp-list {
+.exp-list,
+.edu-list {
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
-.exp-item {
+.exp-item,
+.edu-item {
   display: grid;
-  grid-template-columns: 180px 1fr;
-  gap: 3rem;
-  padding: 3rem 0;
-  border-bottom: 1px solid var(--border);
-  transition: all 0.2s;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line-light);
+  align-items: start;
 }
 
-@media (hover: hover) {
-  .exp-item:hover {
-    padding-left: 1rem;
-  }
+.exp-item:last-child,
+.edu-item:last-child {
+  padding-bottom: 0;
 }
 
-.exp-period {
-  font-family: 'DM Mono', monospace;
+.exp-time {
+  font-family: var(--mono);
   font-size: var(--fs-xs);
-  color: var(--muted);
-  padding-top: 4px;
-  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+  padding-top: 0.35rem;
+  line-height: 1.7;
 }
 
 .exp-company {
-  font-family: 'Syne', sans-serif;
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 0.25rem;
-  overflow-wrap: break-word;
-  word-break: break-word;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
 }
 
 .exp-role {
-  font-size: var(--fs-sm);
-  color: var(--accent);
-  font-family: 'DM Mono', monospace;
-  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--coral-dark);
+  margin-bottom: 0.9rem;
 }
 
-.exp-bullets {
-  list-style: none;
-  margin-top: 0.75rem;
+.exp-desc {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  max-width: 680px;
 }
 
-.exp-bullets li {
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  padding-left: 1.25rem;
-  position: relative;
-  margin-bottom: 0.4rem;
-  line-height: 1.6;
+.edu-uni {
+  color: var(--ink-muted);
+  font-size: 0.85em;
 }
 
-.exp-bullets li::before {
-  content: '→';
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-size: var(--fs-xs);
-  top: 2px;
+.edu-place {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.7;
 }
 
-@media (max-width: 768px) {
-  .exp-item {
+@media (max-width: 800px) {
+  .exp-item,
+  .edu-item {
     grid-template-columns: 1fr;
     gap: 0.5rem;
+    padding: 1.6rem 0;
+  }
+  .exp-time {
+    padding-top: 0;
   }
 }
 
 @media (max-width: 480px) {
-  .exp-item {
-    padding: 2rem 0;
-  }
-
   .exp-company {
-    font-size: var(--fs-md);
+    font-size: 1.45rem;
   }
 }
