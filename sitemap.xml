@@ -1,9 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.sanikant.com.np/</loc>
-    <lastmod>2026-04-08</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://www.sanikant.com.np/assets/image.jpeg</image:loc>
+      <image:title>Sanikant Kushwaha — React &amp; MERN Stack Developer in Nepal</image:title>
+      <image:caption>Portrait of Sanikant Kushwaha, React and MERN stack (full-stack) web developer based in Kathmandu, Nepal</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://www.sanikant.com.np/assets/og-image.png</image:loc>
+      <image:title>Sanikant Kushwaha | React &amp; MERN Stack Developer in Nepal</image:title>
+      <image:caption>Sanikant Kushwaha — React &amp; MERN Stack Developer in Nepal portfolio</image:caption>
+    </image:image>
   </url>
 </urlset>

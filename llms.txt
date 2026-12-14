@@ -1,0 +1,44 @@
+# Sanikant Kushwaha — React & MERN Stack Developer
+
+> Sanikant Kushwaha is a React and MERN stack (full-stack) web developer and software developer based in Kathmandu, Nepal. He builds fast, responsive web applications with React, JavaScript, Node.js, Express and MongoDB, and is open to full-time, freelance and remote web development work worldwide.
+
+## About
+
+- Name: Sanikant Kushwaha
+- Roles: React Developer, MERN Stack Developer, Full-Stack Web Developer, Software Developer, Web Developer, Frontend Developer, JavaScript Developer
+- Location: Kathmandu, Nepal (works remotely worldwide)
+- Email: kushsani508@gmail.com
+- Website: https://www.sanikant.com.np/
+- GitHub: https://github.com/sanikant20
+- LinkedIn: https://www.linkedin.com/in/sanikant-kushwaha-25617b284
+- CV: https://www.sanikant.com.np/assets/Sanikant_Kushwaha_CV.pdf
+
+## Services
+
+- React.js frontend development
+- MERN stack web application development (MongoDB, Express, React, Node.js)
+- Full-stack JavaScript development
+- REST API development and integration (including JWT authentication)
+- Responsive, accessible website development
+
+## Skills
+
+- Frontend: React, JavaScript (ES6+), HTML5, CSS3, TanStack Query, Material UI, Formik
+- Backend: Node.js, Express.js, REST APIs, JWT Authentication, Socket.io, Middleware
+- Databases: MongoDB, Mongoose, PostgreSQL, MySQL
+- Tools: Git, GitHub, Netlify, Postman, Figma
+
+## Selected Projects
+
+- We Roomies — MERN stack room management web app: https://weroomies.sanikant.com.np/
+- Easy School — React school management system: https://school.easysoftware.com.np/
+- Easy Municipality School — React multi-school management system: https://easymun.unikkhabar.com/
+- Easy Manpower — React workforce management app: https://manpower.unikkhabar.com/apps/easy-software
+- Elite Account — React business accounting app: https://eliteofficeapp.com/
+- Bewell Now — React e-commerce platform: https://ec.unikkhabar.com/
+- Elite Games — React browser games portfolio: https://games.eliteinfotechnp.com/
+- Sarathi App — React transportation management platform: https://sarathi.unikkhabar.com/
+
+## Education
+
+- BSc (Hons) Computing — Islington College, London Metropolitan University (2021–2024)
